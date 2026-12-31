@@ -5,13 +5,8 @@ START → hitung mundur 50 detik → screenshot terbaru → OCR → klik angka t
 Android 11+ (minSdk 30), Kotlin, ML Kit Text Recognition (model di dalam APK), tanpa root.
 
 ## Status build
-APK **belum pernah dikompilasi**: server Google (Android Gradle Plugin, ML Kit) tidak bisa diakses
-dari lingkungan tempat proyek ini dibuat. Yang sudah diperiksa:
-- 13 unit test logika angka, timer, dan urutan klik: lulus.
-- Kode Kotlin dikompilasi terhadap Android API 23 dengan stub buatan untuk API baru dan ML Kit:
-  tanpa error (PlatformCompat.kt tidak ikut diperiksa).
-- Resource XML: diperiksa aapt2 (atribut khusus API 24+ dikecualikan).
-- Gradle Sync, build asli, dan uji di HP: belum.
+APK debug berhasil dikompilasi oleh GitHub Actions, termasuk 13 unit test logika angka,
+timer, dan urutan klik. OCR dan klik **belum diuji di HP**.
 
 ## Cara membuat APK
 
