@@ -35,9 +35,11 @@ class OverlayController(
     var marking = false
         private set
 
+    val panelVisible: Boolean get() = panelAttached
+
     private val refresh: () -> Unit = {
         panel.findViewById<TextView>(R.id.panelTimer).text = AppState.secondsLeft.toString()
-        panel.findViewById<TextView>(R.id.panelSmallest).text = "Terkecil: ${AppState.smallest}"
+        panel.findViewById<TextView>(R.id.panelSmallest).text = "Terkecil: ${AppState.smallest}\n${AppState.ocrStatus}"
         panel.findViewById<TextView>(R.id.panelMessage).text = AppState.message
     }
 

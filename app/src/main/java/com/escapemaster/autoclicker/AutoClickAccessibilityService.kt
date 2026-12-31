@@ -35,6 +35,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
     private lateinit var controller: ProcessController
 
     private var monitorBusy = false
+    private var scanIntervalMs = MIN_SCAN_INTERVAL_MS
 
     private val scheduler = object : Scheduler {
         override fun now() = SystemClock.elapsedRealtime()
@@ -52,6 +53,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         overlay = OverlayController(this, ::startProcess, ::stopProcess, ::toggleMarking)
         controller = ProcessController(TimerManager(scheduler), scheduler, scanner, tapper, environment, listener)
         instance = this
+        handler.post(monitor)
         AppState.message = "Siap"
         AppState.changed()
     }
@@ -72,8 +74,7 @@ class AutoClickAccessibilityService : AccessibilityService() {
         val started = controller.start()
         if (started) {
             overlay.showPanel()
-            handler.removeCallbacks(monitor)
-            handler.postDelayed(monitor, MONITOR_INTERVAL_MS)
+            handler.post(monitor)
         }
         return started
     }
@@ -101,28 +102,37 @@ class AutoClickAccessibilityService : AccessibilityService() {
         AppState.changed()
     }
 
-    // ---- Pemantauan OCR berkala selama timer berjalan ----
+    // ---- Pemantauan OCR terus-menerus selama panel tampil atau timer berjalan ----
+
+    private fun shouldMonitor(): Boolean {
+        if (overlay.marking || !getSystemService(PowerManager::class.java).isInteractive) return false
+        // Saat timer hampir nol, beri jalan untuk screenshot final.
+        return if (controller.isRunning) controller.phase == Phase.COUNTDOWN && AppState.secondsLeft > 1
+        else overlay.panelVisible
+    }
 
     private val monitor = object : Runnable {
         override fun run() {
-            // Berhenti 2 detik sebelum nol agar screenshot final tidak kena batas frekuensi sistem.
-            if (controller.phase != Phase.COUNTDOWN || AppState.secondsLeft <= 2) return
-            if (AppState.activityVisible) {
-                AppState.ocrStatus = "Buka layar target"
-                AppState.changed()
-            } else if (!monitorBusy) {
-                monitorBusy = true
-                captureAndRead(retries = 0) { result ->
-                    monitorBusy = false
-                    if (controller.phase == Phase.COUNTDOWN) showScan(result)
-                }
+            handler.removeCallbacks(this)
+            if (monitorBusy) return // callback pindaian akan menjadwalkan lagi
+            if (!shouldMonitor() || AppState.activityVisible) {
+                handler.postDelayed(this, IDLE_CHECK_MS)
+                return
             }
-            handler.postDelayed(this, MONITOR_INTERVAL_MS)
+            monitorBusy = true
+            val startedAt = SystemClock.elapsedRealtime()
+            captureAndRead(retries = 0) { result ->
+                monitorBusy = false
+                if (shouldMonitor()) showScan(result)
+                val elapsed = SystemClock.elapsedRealtime() - startedAt
+                handler.postDelayed(this, (scanIntervalMs - elapsed).coerceAtLeast(0L))
+            }
         }
     }
 
     private fun showScan(result: ScanResult) {
         when (result) {
+            // Gagal sesaat tidak menghapus hasil terakhir.
             is ScanResult.Failure -> AppState.ocrStatus = result.reason
             is ScanResult.Success -> {
                 AppState.ocrStatus = "${result.numbers.size} angka terdeteksi"
@@ -151,6 +161,10 @@ class AutoClickAccessibilityService : AccessibilityService() {
             }
 
             override fun onFailure(errorCode: Int) {
+                // Perangkat membatasi frekuensi screenshot: perlambat pemantauan.
+                if (errorCode == ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT && retries == 0) {
+                    scanIntervalMs = (scanIntervalMs + 150L).coerceAtMost(MAX_SCAN_INTERVAL_MS)
+                }
                 if (errorCode == ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT && retries > 0) {
                     handler.postDelayed({
                         if (controller.phase == Phase.CAPTURING) captureAndRead(retries - 1, onResult)
@@ -236,9 +250,9 @@ class AutoClickAccessibilityService : AccessibilityService() {
             AppState.phase = phase
             AppState.message = message
             if (phase == Phase.DONE || phase == Phase.FAILED || phase == Phase.STOPPED) {
-                handler.removeCallbacks(monitor)
                 AppState.secondsLeft = 50
                 overlay.restorePanel()
+                handler.post(monitor)
                 if (phase != Phase.STOPPED) toast(message)
             }
             AppState.changed()
@@ -301,7 +315,9 @@ class AutoClickAccessibilityService : AccessibilityService() {
         var instance: AutoClickAccessibilityService? = null
             private set
 
-        private const val MONITOR_INTERVAL_MS = 1500L
+        private const val MIN_SCAN_INTERVAL_MS = 350L
+        private const val MAX_SCAN_INTERVAL_MS = 1100L
+        private const val IDLE_CHECK_MS = 300L
         private const val RETRY_DELAY_MS = 400L
         private const val OVERLAY_SETTLE_MS = 150L
         private const val TAP_DURATION_MS = 50L
