@@ -26,8 +26,29 @@ class NumberTest {
         assertParses("3", "x3")
     }
 
+    @Test fun parsesThousandSuffixes() {
+        assertParses("1000", "1k")
+        assertParses("1000", "1K")
+        assertParses("1500", "1,5k")
+        assertParses("1500", "1.5K")
+        assertParses("1500", "1,5 k")
+        assertParses("1000", "lk")
+        assertParses("2000", "2rb")
+        assertParses("2500000", "2,5jt")
+        assertParses("1200000", "1.2M")
+    }
+
+    @Test fun comparesSuffixedWithPlainAndJoinsSplitSuffix() {
+        fun at(text: String, left: Int, width: Int, top: Int) = TextElement(text, Box(left, top, left + width, top + 40))
+        val numbers = NumberSelector.extract(
+            listOf(at("1,5k", 0, 80, 100), at("1k", 0, 40, 200), at("900", 0, 60, 300), at("1,2", 0, 50, 400), at("k", 58, 20, 400))
+        )
+        assertEquals(listOf("1,5k", "1k", "900", "1,2k"), numbers.map { it.text })
+        assertEquals("900", NumberSelector.smallest(numbers)!!.text)
+    }
+
     @Test fun rejectsAmbiguousText() {
-        listOf("", "abc", "12:30", "1/2", "5G", "1K", "A5", "1..2", "1.2.3", "-", "3-4").forEach {
+        listOf("", "abc", "12:30", "1/2", "5G", "Ok", "k", "A5", "1..2", "1.2.3", "-", "3-4").forEach {
             assertNull("'$it' harus diabaikan", NumberParser.parse(it))
         }
     }

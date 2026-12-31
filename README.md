@@ -33,7 +33,8 @@ timer, dan urutan klik. OCR dan klik **belum diuji di HP**.
 
 ## Aturan deteksi
 - Dibaca: `7`, `-3`, `1.000` / `1,000` (seribu), `1,5` / `1.5`, `Rp25.000`, `40%`, `x3`.
-- Diabaikan: jam `12:30`, `1/2`, teks campur huruf (`5G`, `1K`, `2.5M`).
+- Akhiran: `1k` = 1000, `1,5k` = 1500, juga `rb`, `jt`, `M`, `B`.
+- Diabaikan: jam `12:30`, `1/2`, teks campur huruf (`5G`, `A5`).
 - Status bar, panel, dan tanda silang tidak ikut dibaca.
 - Angka sama kecil: dipilih yang paling atas, lalu paling kiri.
 - Semua angka lain di layar ikut dibandingkan (level, skor, navigasi, dan sebagainya).
