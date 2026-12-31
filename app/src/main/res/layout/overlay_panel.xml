@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="208dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_panel"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <TextView android:id="@+id/panelHeader" style="@style/Label" android:layout_width="match_parent"
+        android:gravity="center" android:paddingVertical="6dp" android:text="@string/panel_header" />
+    <TextView android:id="@+id/panelTimer" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:fontFamily="monospace" android:gravity="center" android:textColor="@color/accent_light"
+        android:textSize="34sp" android:textStyle="bold" />
+    <TextView android:id="@+id/panelSmallest" style="@style/Value" android:textSize="13sp" />
+    <TextView android:id="@+id/panelMessage" style="@style/Label" />
+    <Button android:id="@+id/panelStart" style="@style/ActionButton" android:layout_height="44dp"
+        android:layout_marginTop="6dp" android:background="@drawable/bg_button_primary" android:text="@string/start" />
+    <Button android:id="@+id/panelStop" style="@style/ActionButton" android:layout_height="44dp"
+        android:layout_marginTop="6dp" android:background="@drawable/bg_button_stop" android:text="@string/stop" />
+    <Button android:id="@+id/panelMark" style="@style/ActionButton" android:layout_height="44dp"
+        android:layout_marginTop="6dp" android:background="@drawable/bg_button_secondary" android:text="@string/mark_location" />
+    <Button android:id="@+id/panelClose" style="@style/ActionButton" android:layout_height="44dp"
+        android:layout_marginTop="6dp" android:background="@drawable/bg_button_secondary" android:text="@string/close_panel" />
+</LinearLayout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EscapeMaster Auto Clicker</string>
+    <string name="title">EscapeMaster</string>
+    <string name="subtitle">AUTO CLICKER</string>
+    <string name="service_on">Accessibility Service aktif</string>
+    <string name="service_off">Accessibility Service belum aktif</string>
+    <string name="enable_service">AKTIFKAN LAYANAN</string>
+    <string name="label_ocr">STATUS OCR</string>
+    <string name="label_smallest">ANGKA TERKECIL</string>
+    <string name="label_timer">HITUNG MUNDUR (DETIK)</string>
+    <string name="label_location">LOKASI TANDA</string>
+    <string name="label_process">STATUS PROSES</string>
+    <string name="start">START</string>
+    <string name="stop">STOP</string>
+    <string name="mark_location">TANDAI LOKASI</string>
+    <string name="change_location">UBAH LOKASI</string>
+    <string name="save_location">SIMPAN LOKASI</string>
+    <string name="show_panel">TAMPILKAN PANEL MELAYANG</string>
+    <string name="close_panel">TUTUP PANEL</string>
+    <string name="location_missing">Belum ditandai</string>
+    <string name="location_saved">Tersimpan · X %1$d, Y %2$d</string>
+    <string name="crosshair">Tanda lokasi, geser untuk memindahkan</string>
+    <string name="panel_header">⠿ GESER PANEL</string>
+    <string name="open_settings">BUKA PENGATURAN</string>
+    <string name="disclosure_title">Izin Accessibility</string>
+    <string name="disclosure_message">Layanan ini mengambil screenshot untuk membaca angka (diproses di HP, tidak disimpan dan tidak dikirim oleh aplikasi), menampilkan panel melayang, dan melakukan dua klik setelah Anda menekan START.\n\nAktifkan \"EscapeMaster Auto Clicker\" secara manual di Pengaturan. Jika tombolnya terkunci (Android 13+): buka Info aplikasi → menu ⋮ → Izinkan setelan terbatas.</string>
+    <string name="service_description">Membaca angka di layar lewat screenshot (diproses di perangkat) dan melakukan dua klik setelah hitung mundur yang Anda mulai.</string>
+</resources>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ImageView
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_logo" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/title"
+            android:textColor="@color/text"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:letterSpacing="0.35"
+            android:text="@string/subtitle"
+            android:textColor="@color/accent_light"
+            android:textSize="12sp" />
+
+        <LinearLayout style="@style/Card">
+            <TextView android:id="@+id/serviceStatus" style="@style/Value" />
+            <Button
+                android:id="@+id/enableButton"
+                style="@style/ActionButton"
+                android:background="@drawable/bg_button_secondary"
+                android:text="@string/enable_service" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Label" android:layout_gravity="center" android:text="@string/label_timer" />
+            <TextView
+                android:id="@+id/timer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:textColor="@color/accent_light"
+                android:textSize="88sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Label" android:text="@string/label_ocr" />
+            <TextView android:id="@+id/ocrStatus" style="@style/Value" />
+        </LinearLayout>
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Label" android:text="@string/label_smallest" />
+            <TextView android:id="@+id/smallestNumber" style="@style/Value" />
+        </LinearLayout>
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Label" android:text="@string/label_location" />
+            <TextView android:id="@+id/locationStatus" style="@style/Value" />
+        </LinearLayout>
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Label" android:text="@string/label_process" />
+            <TextView android:id="@+id/processStatus" style="@style/Value" />
+        </LinearLayout>
+        <Button android:id="@+id/startButton" style="@style/ActionButton" android:text="@string/start" />
+        <Button android:id="@+id/stopButton" style="@style/ActionButton"
+            android:background="@drawable/bg_button_stop" android:text="@string/stop" />
+        <Button android:id="@+id/markButton" style="@style/ActionButton"
+            android:background="@drawable/bg_button_secondary" android:text="@string/mark_location" />
+        <Button android:id="@+id/panelButton" style="@style/ActionButton"
+            android:background="@drawable/bg_button_secondary" android:text="@string/show_panel" />
+    </LinearLayout>
+</ScrollView>
